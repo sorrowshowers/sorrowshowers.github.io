@@ -1,5 +1,16 @@
+@font-face{
+    font-family:'Montserrat';
+    src: url(Montserrat-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face{
+    font-family:'Chillax';
+    src: url(Chillax-Variable.ttf) format('truetype');
+}
+
 *{
-    font-family:var(--roboto-font);
+    font-family: "Montserrat", var(--font-fallback);
+    font-size: 100 900
 }
 
 :root{
@@ -11,7 +22,7 @@
     --inactive-color:rgb(106, 106, 129);
     --link-color:rgb(252, 191, 7);
     --hoverlink-color:rgb(248, 251, 252);
-    --roboto-font: Trebuchet, Helvetica, sans-serif;
+    --font-fallback: Trebuchet, Helvetica, sans-serif;
     --outlink-icon:url(/assets/outlink_default.svg);
 }
 
@@ -52,7 +63,8 @@ html{
 
 h2 a{
     transition:0.2s ease-in-out;
-    color:var(--hoverlink-color)
+    color:var(--hoverlink-color);
+    font-family:'Chillax', var(--font-fallback);
 }
 
 h2 a:hover{
@@ -87,6 +99,7 @@ h2:after{
 
 h1, h2, h3{
     color:var(--headerfooter-color);
+    font-family:'Chillax', var(--font-fallback);
 }
 
 h1{
@@ -109,7 +122,7 @@ img{
 }
 
 li a{
-    font-weight:bold;
+    font-weight:normal;
 }
 
 ul{
@@ -154,7 +167,7 @@ a:hover{
         flex-direction:column;
     }
     h1{
-        font-size:11vw;
+        font-size:13vw;
     }
     .outlink:after{
         padding-left:0.5vw;

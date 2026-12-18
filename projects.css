@@ -1,17 +1,30 @@
+@font-face{
+    font-family:'Montserrat';
+    src: url(Montserrat-VariableFont_wght.ttf) format('truetype');
+}
+
+@font-face{
+    font-family:'Chillax';
+    src: url(Chillax-Variable.ttf) format('truetype');
+}
+
 *{
-    font-family:var(--roboto-font);
+    font-family: "Montserrat", var(--font-fallback);
+    font-size: 100 900
 }
 
 :root{
     --headerfooter-color:rgb(248, 251, 252);
     --background-color:rgb(23, 175, 21);
+    --background-color-alt:rgb(0, 83, 65);
     --bigtext-color:rgb(2, 1, 7);
     --smalltext-color:rgb(25, 18, 70);
     --smallertext-color:rgb(153, 145, 224);
     --inactive-color:rgb(106, 106, 129);
     --link-color:rgb(252, 191, 7);
+    --link-color-alt:rgb(152, 74, 1);
     --hoverlink-color:rgb(248, 251, 252);
-    --roboto-font: Trebuchet, Helvetica, sans-serif;
+    --font-fallback: Trebuchet, Helvetica, sans-serif;
     --outlink-icon:url(/assets/outlink_default.svg);
 }
 
@@ -51,24 +64,20 @@ h2:after{
 
 h1, h2, h3{
     color:var(--bigtext-color);
+    font-family:'Chillax', var(--font-fallback);
 }
 
 h1{
-    font-size:6.5vw;
     text-align:center;
     overflow:wrap;
-    margin:0;
-    letter-spacing:0.5vw;
+    margin-bottom:-2vw;
+    margin-top:0.5vw;
 }
 
 a{
     text-decoration:none;
     transition:0.2s ease-in-out;
     color:var(--link-color);
-}
-
-p a{
-    font-weight:bold;
 }
 
 .floatright{
@@ -104,6 +113,11 @@ nav{
     background-color:var(--hoverlink-color);
     text-align:center;
     width:100%;
+    padding-bottom:1vw;
+}
+
+nav a{
+    font-family:'Chillax', var(--font-fallback);
 }
 
 nav li{
@@ -117,7 +131,6 @@ nav ul{
     margin:0;
     padding:0;
     font-size:3vw;
-    padding-bottom:1vw;
 }
 
 nav a:hover{
@@ -129,6 +142,43 @@ nav a:hover{
     justify-content:center;
     align-items:top;
 }
+
+.flex2{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:1vw;
+}
+
+#bmccfix{
+    background-image:url(assets/BMCCFix\ on\ Figma\ Column.svg);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+}
+
+#cunyarts{
+    background-image:url(assets/CUNYArts\ on\ Figma\ Column.svg);
+    background-position:center;
+    background-repeat:no-repeat;
+    background-size:contain;
+}
+
+.designshowcase{
+    transition:0.2s ease-in-out;
+    padding:1vw;
+    border: solid 3px var(--bigtext-color);
+    text-align:left;
+    letter-spacing:normal;
+    height:auto;
+    background-color:#f8f8f8;
+    max-width:200px;
+}
+
+.designshowcase:hover{
+    transform:scale(1.02);
+}
+
 
 main li{
     list-style:none;
@@ -144,7 +194,7 @@ main ul{
     transition:0.2s ease-in-out;
     background-color:var(--background-color);
     padding:1vw;
-    border: solid 3px var(--bigtext-color);
+    border: solid 3px var(--background-color-alt);
     text-align:left;
     letter-spacing:normal;
 }
@@ -152,6 +202,7 @@ main ul{
 .project:hover{
     background-color:var(--link-color);
     transform:scale(1.02);
+    border-color: var(--link-color-alt);
 }
 
 .project bold{
@@ -206,6 +257,10 @@ sidebar h3{
     margin-bottom:10px;
 }
 
+main h3{
+    line-height:0.5vh;
+}
+
 main{
     padding:2vw;
     margin:0;
@@ -227,8 +282,7 @@ footer{
     background-color:white;
     text-align:center;
     margin-bottom:0.5vw;
-    font-size:3vw;
-    padding:1vw;
+    padding:0.5vw;
     position:relative;
     width:100%;
     bottom:1.5vw;
@@ -261,19 +315,20 @@ button:hover{
     letter-spacing:0.1vw;
 }
 
- /* Extra small devices (phones, 600px and down) */
+/* Extra small devices (phones, 600px and down) */
  @media only screen and (max-width: 600px) { 
     .flex{
         flex-direction:column;
     }
-    h1{
-        font-size:14vw;
+    .flex2{
+        flex-direction:column;
+        align-items:center;
     }
-    footer{
-        font-size: 3.5vw;
+    h1{
+        font-size:9vw;
     }
     nav a{
-        font-size:7vw;
+        font-size:5vw;
     }
     .outlink:after{
         padding-left:1vw;
@@ -284,6 +339,10 @@ button:hover{
     sidebar{
         width:100%;
     }
+    .designshowcase{
+        width:60vw;
+        height:12vh;
+    }
  }
 
  /* Small devices (portrait tablets and large phones, 600px and up) */
@@ -291,11 +350,12 @@ button:hover{
     .flex{
         flex-direction:column;
     }
-    h1{
-        font-size:11vw;
+    .flex2{
+        flex-direction:column;
+        align-items:center;
     }
-    footer{
-        font-size: 3vw;
+    h1{
+        font-size:10vw;
     }
     nav a{
         font-size:4vw;
@@ -309,6 +369,10 @@ button:hover{
     sidebar{
         width:100%;
     }
+    .designshowcase{
+        width:80vw;
+        height:15vh;
+    }
  }
  
  /* Medium devices (landscape tablets, 768px and up) */
@@ -317,11 +381,12 @@ button:hover{
         flex-direction:row;
         align-items: top;
     }
-    h1{
-        font-size:8vw;
+    .flex2{
+        flex-direction:row;
+        align-items:center;
     }
-    footer{
-        font-size: 1.5vw;
+    h1{
+        font-size:7vw;
     }
     nav a{
         font-size:3vw;
@@ -334,5 +399,9 @@ button:hover{
     }
     sidebar{
         width:380px;
+    }
+    .designshowcase{
+        width:40vw;
+        height:12vh;
     }
  }
